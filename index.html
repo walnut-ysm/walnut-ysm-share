@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Walnut — Your Second Memory</title>
+<meta name="description" content="Walnut is a private, 100% on-device vault for your documents, photos, notes and secure cards. Save it once, search by what's inside, and let Walnut remember." />
+<meta property="og:title" content="Walnut — Your Second Memory" />
+<meta property="og:description" content="Private, offline, searchable. Save. Search. Secure." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#f6f4f1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* App LIGHT palette (src/theme.ts LIGHT) */
+    --bg:#f6f4f1; --bg2:#ece8e2; --card:#fffefb; --card2:#f0ede7; --line:#e5e0d8;
+    --text:#20201c; --muted:#67635a; --accent:#6b65ad; --accent2:#4f478f;
+    --v1:#7d73da; --v2:#443c88;
+    --pink:#ec4899; --teal:#14b8a6; --blue:#3b82f6; --green:#22c55e;
+    --sys:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --brand:'Poppins',var(--sys);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+  html,body{min-height:100%}
+  body{
+    font-family:var(--sys); color:var(--text);
+    background:
+      radial-gradient(1100px 560px at 50% -12%, rgba(125,115,218,.16), transparent 62%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    background-attachment:fixed;
+    min-height:100dvh; display:flex; align-items:flex-start; justify-content:center; padding:44px 20px 40px;
+  }
+  .wrap{width:100%;max-width:520px;text-align:center}
+
+  /* Real app launcher icon (assets/icon.png embedded), masked to the installed squircle look */
+  img.icon{
+    width:96px;height:96px;margin:0 auto 18px;border-radius:23px;display:block;
+    box-shadow:0 14px 30px rgba(68,60,136,.30), 0 2px 6px rgba(0,0,0,.08);
+  }
+
+  .word{font-family:var(--brand);font-weight:700;font-size:38px;letter-spacing:-0.5px;color:var(--v2)}
+  .tag{margin-top:6px;font-size:13px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent2)}
+  .pitch{margin:22px auto 0;font-size:16px;line-height:1.62;color:#3f3c36;max-width:440px}
+  .pitch b{color:var(--text)}
+
+  .feats{list-style:none;margin:24px auto 28px;max-width:460px;display:grid;gap:10px}
+  .feats li{
+    display:flex;gap:13px;align-items:flex-start;text-align:left;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;
+    box-shadow:0 1px 3px rgba(60,55,50,.05);
+  }
+  .feats .chip{
+    flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;
+    border:1px solid rgba(0,0,0,.05);
+  }
+  .feats .c-pink{background:rgba(236,72,153,.14)} .feats .c-teal{background:rgba(20,184,166,.14)}
+  .feats .c-blue{background:rgba(59,130,246,.14)} .feats .c-green{background:rgba(34,197,94,.14)}
+  .feats .body{min-width:0}
+  .feats .body b{display:block;font-size:15px;font-weight:600;color:var(--text);margin-bottom:2px}
+  .feats .body span{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+  .btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:4px}
+  .store{
+    display:flex;align-items:center;gap:12px;width:100%;max-width:300px;
+    background:#000;color:#fff;text-decoration:none;border-radius:14px;padding:12px 18px;
+    border:1px solid #000;transition:transform .12s ease, box-shadow .12s ease;
+    box-shadow:0 6px 16px rgba(0,0,0,.16);
+  }
+  .store:active{transform:scale(.98)}
+  .store .logo{flex:0 0 auto;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+  .store .txt{text-align:left;line-height:1.15}
+  .store .txt small{display:block;font-size:10.5px;opacity:.82;text-transform:uppercase;letter-spacing:.4px}
+  .store .txt b{font-size:17px;font-weight:600}
+  .store.recommended{outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 8px 22px rgba(107,101,173,.3)}
+  .detected{font-size:12.5px;color:var(--accent2);font-weight:600;margin-top:2px;min-height:16px}
+
+  .privacy{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.55;max-width:420px;margin-left:auto;margin-right:auto}
+  .privacy .lock{color:var(--accent)}
+  .foot{margin-top:18px;font-size:12px;color:#8a857b}
+  a.link{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(79,71,143,.35)}
+  a.link:hover{color:var(--v2)}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="icon" src="walnut-icon.png" alt="Walnut app icon" width="96" height="96" />
+    <div class="word">walnut</div>
+    <div class="tag">Save · Search · Secure</div>
+
+    <p class="pitch">Your second memory. A private, <b>100% on-device</b> home for your documents, photos, notes and secure cards — save it once, and Walnut remembers.</p>
+
+    <ul class="feats">
+      <li><span class="chip c-pink">🔒</span><span class="body"><b>100% private &amp; offline</b><span>No servers, no accounts. Your papers never leave your device.</span></span></li>
+      <li><span class="chip c-teal">🔍</span><span class="body"><b>Search inside everything</b><span>Walnut reads the text in your photos &amp; PDFs — find anything in seconds.</span></span></li>
+      <li><span class="chip c-blue">⏰</span><span class="body"><b>Never miss a renewal</b><span>Add a due date and Walnut reminds you in time.</span></span></li>
+      <li><span class="chip c-green">☁️</span><span class="body"><b>Small enough to back up</b><span>Only your important docs — safely to your own iCloud, never our servers.</span></span></li>
+    </ul>
+
+    <div class="btns">
+      <a class="store" id="ios" href="https://apps.apple.com/app/walnut-your-second-memory/id6791230870">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M16.365 1.43c0 1.14-.417 2.2-1.106 2.98-.79.9-2.06 1.6-3.13 1.51-.13-1.09.42-2.24 1.06-2.96.72-.8 1.98-1.42 3.05-1.53.02.06.03.14.03.4.09-.03.09-.03.2 0zM20.5 17.02c-.55 1.27-.81 1.83-1.52 2.95-.99 1.56-2.39 3.5-4.12 3.52-1.54.02-1.93-1-4.02-.99-2.09.01-2.52.99-4.06.98-1.73-.02-3.06-1.77-4.05-3.33C.02 16.86-.24 12.6 1.34 10.28c1.12-1.66 2.9-2.63 4.57-2.63 1.7 0 2.77 1 4.18 1 1.36 0 2.19-1 4.16-1 1.49 0 3.07.81 4.2 2.21-3.69 2.02-3.09 7.29 2.05 7.16z"/></svg>
+        </span>
+        <span class="txt"><small>Download on the</small><b>App Store</b></span>
+      </a>
+      <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.walnut.ysm">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path fill="#00E5FF" d="M3.6 1.9 13 11.3l-9.4 9.4c-.4-.2-.6-.6-.6-1.1V3c0-.5.2-.9.6-1.1z"/><path fill="#00E676" d="M3.6 1.9c.2-.1.5-.1.7 0l11 6.3-2.3 2.3L3.6 1.9z"/><path fill="#FF3D00" d="M18.6 8.9c.8.4.8 1.6 0 2l-3.3 1.9-2.6-2.6 2.6-2.6 3.3 1.3z"/><path fill="#FFC107" d="M13 12.7 4.3 22.4c-.2.1-.5.1-.7 0l9-6.3 .4-.4z"/></svg>
+        </span>
+        <span class="txt"><small>Get it on</small><b>Google Play</b></span>
+      </a>
+      <div class="detected" id="detected"></div>
+    </div>
+
+    <p class="privacy"><span class="lock">🔒</span> Everything stays on your phone. There are no servers and no accounts — no company, not even us, can ever see your data.</p>
+    <p class="foot">© Walnut · <a class="link" href="https://walnut-ysm.github.io/walnut-ysm-support/">Support</a> · <a class="link" href="https://walnut-ysm.github.io/walnut-ysm-support/privacy.html">Privacy Policy</a></p>
+  </main>
+
+<script>
+  (function () {
+    var ua = navigator.userAgent || navigator.vendor || "";
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var isAndroid = /android/i.test(ua);
+    var ios = document.getElementById("ios"), android = document.getElementById("android"), note = document.getElementById("detected");
+    if (isIOS) { ios.classList.add("recommended"); ios.parentNode.insertBefore(ios, android); note.textContent = "Detected iPhone / iPad"; }
+    else if (isAndroid) { android.classList.add("recommended"); android.parentNode.insertBefore(android, ios); note.textContent = "Detected Android"; }
+    else { note.textContent = "Choose your platform"; }
+  })();
+</script>
+</body>
+</html>
