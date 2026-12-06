@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Walnut — Your Second Memory</title>
-<meta name="description" content="Save. Search. Secure. — Walnut, your private, 100% on-device second memory for documents, photos, notes and secure cards." />
+<title>Walnut — Your Second Memory | Private On-Device Document Vault</title>
+<meta name="description" content="Your private, 100% on-device second memory for PDFs, photos, bills, voice memos, checklists, and Face ID secure cards. Search inside files offline, get smart renewal alerts, and back up to your own cloud." />
+<link rel="canonical" href="https://walnut-ysm.github.io/walnut-ysm-share/" />
 <meta property="og:title" content="Walnut — Your Second Memory" />
-<meta property="og:description" content="Save. Search. Secure." />
+<meta property="og:description" content="Private, 100% on-device document vault. Search inside photos, PDFs & voice memos offline, get smart renewal alerts, and back up to your own iCloud or Drive." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://walnut-ysm.github.io/walnut-ysm-share/" />
 <meta property="og:site_name" content="Walnut" />
@@ -15,132 +16,886 @@
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Walnut — Your Second Memory. Save. Search. Secure." />
+<meta property="og:image:alt" content="Walnut — Your Second Memory. Save it once. Find it in seconds." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Walnut — Your Second Memory" />
-<meta name="twitter:description" content="Save. Search. Secure." />
+<meta name="twitter:description" content="Private, 100% on-device document vault. Search inside photos, PDFs & voice memos offline and never miss a renewal." />
 <meta name="twitter:image" content="https://walnut-ysm.github.io/walnut-ysm-share/walnut-og.png" />
 <link rel="icon" type="image/png" href="walnut-icon.png" />
 <link rel="apple-touch-icon" href="walnut-icon.png" />
-<meta name="theme-color" content="#f6f4f1" />
+<meta name="theme-color" content="#f6f4f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#11121c" media="(prefers-color-scheme: dark)" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@600;700&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Walnut — Your Second Memory",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "iOS, Android",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Private, 100% on-device document vault with OCR text search, voice transcription, semantic search, renewal reminders, Face ID lock, and personal cloud backup.",
+  "url": "https://walnut-ysm.github.io/walnut-ysm-share/",
+  "downloadUrl": "https://apps.apple.com/app/walnut-your-second-memory/id6791230870"
+}
+</script>
 <style>
-  :root{
-    /* App LIGHT palette (src/theme.ts LIGHT) */
-    --bg:#f6f4f1; --bg2:#ece8e2; --card:#fffefb; --card2:#f0ede7; --line:#e5e0d8;
-    --text:#20201c; --muted:#67635a; --accent:#6b65ad; --accent2:#4f478f;
-    --v1:#7d73da; --v2:#443c88;
-    --pink:#ec4899; --teal:#14b8a6; --blue:#3b82f6; --green:#22c55e;
-    --sys:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    --brand:'Poppins',var(--sys);
+  :root {
+    /* Walnut Light Palette (src/theme.ts LIGHT) */
+    --bg: #f6f4f1;
+    --bg2: #ede9e2;
+    --card: #fffefb;
+    --card2: #f3f0ea;
+    --line: #e5e0d8;
+    --text: #20201c;
+    --text2: #434039;
+    --muted: #67635a;
+    --accent: #5b4fb0;
+    --accent2: #443a92;
+    --accent-soft: #ede9fe;
+    --accent-line: #d5ccf7;
+    --blue-bg: #dbeafe; --blue-fg: #2563eb;
+    --violet-bg: #ede9fe; --violet-fg: #4f478f;
+    --amber-bg: #fef3c7; --amber-fg: #b45309;
+    --green-bg: #dcfce7; --green-fg: #0f7a52;
+    --teal-bg: #ccfbf1; --teal-fg: #0d9488;
+    --shadow-sm: 0 2px 8px rgba(32, 32, 28, 0.04);
+    --shadow-md: 0 14px 36px rgba(45, 38, 96, 0.09), 0 2px 6px rgba(32, 32, 28, 0.04);
+    --shadow-btn: 0 8px 20px rgba(20, 18, 30, 0.16);
+    --sys: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --brand: "Source Sans 3", var(--sys);
   }
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
-  html,body{min-height:100%}
-  body{
-    font-family:var(--sys); color:var(--text);
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* Walnut Dark Palette (high-contrast neutral-slate surfaces for effortless legibility) */
+      --bg: #11121c;
+      --bg2: #161826;
+      --card: #1b1d2e;
+      --card2: #23263b;
+      --line: #2d314a;
+      --text: #f1f1f7;
+      --text2: #cfd1e2;
+      --muted: #9fa3bc;
+      --accent: #8b7ee8;
+      --accent2: #b9afff;
+      --accent-soft: rgba(139, 126, 232, 0.16);
+      --accent-line: rgba(139, 126, 232, 0.34);
+      --blue-bg: rgba(59, 130, 246, 0.18); --blue-fg: #93c5fd;
+      --violet-bg: rgba(139, 126, 232, 0.20); --violet-fg: #c4b5fd;
+      --amber-bg: rgba(245, 158, 11, 0.18); --amber-fg: #fcd34d;
+      --green-bg: rgba(34, 197, 94, 0.18); --green-fg: #6ee7b7;
+      --teal-bg: rgba(20, 184, 166, 0.18); --teal-fg: #5eead4;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.24);
+      --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.42);
+      --shadow-btn: 0 10px 24px rgba(0, 0, 0, 0.38);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sys);
+    color: var(--text);
     background:
-      radial-gradient(1100px 560px at 50% -12%, rgba(125,115,218,.16), transparent 62%),
+      radial-gradient(960px 460px at 50% -8%, rgba(91, 79, 176, 0.11), transparent 64%),
       linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
-    background-attachment:fixed;
-    min-height:100dvh; display:flex; align-items:flex-start; justify-content:center; padding:44px 20px 40px;
-  }
-  .wrap{width:100%;max-width:520px;text-align:center}
-
-  /* Real app launcher icon (assets/icon.png embedded), masked to the installed squircle look */
-  img.icon{
-    width:96px;height:96px;margin:0 auto 18px;border-radius:23px;display:block;
-    box-shadow:0 14px 30px rgba(68,60,136,.30), 0 2px 6px rgba(0,0,0,.08);
+    min-height: 100dvh;
+    line-height: 1.55;
   }
 
-  .word{font-family:var(--brand);font-weight:700;font-size:38px;letter-spacing:-0.5px;color:var(--v2)}
-  .tag{margin-top:6px;font-size:13px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent2)}
-  .pitch{margin:22px auto 0;font-size:16px;line-height:1.62;color:#3f3c36;max-width:440px}
-  .pitch b{color:var(--text)}
-
-  .feats{list-style:none;margin:24px auto 28px;max-width:460px;display:grid;gap:10px}
-  .feats li{
-    display:flex;gap:13px;align-items:flex-start;text-align:left;
-    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;
-    box-shadow:0 1px 3px rgba(60,55,50,.05);
+  /* Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--line);
   }
-  .feats .chip{
-    flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;
-    border:1px solid rgba(0,0,0,.05);
+  .topbar-in {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
   }
-  .feats .c-pink{background:rgba(236,72,153,.14)} .feats .c-teal{background:rgba(20,184,166,.14)}
-  .feats .c-blue{background:rgba(59,130,246,.14)} .feats .c-green{background:rgba(34,197,94,.14)}
-  .feats .body{min-width:0}
-  .feats .body b{display:block;font-size:15px;font-weight:600;color:var(--text);margin-bottom:2px}
-  .feats .body span{font-size:13.5px;line-height:1.5;color:var(--muted)}
-
-  .btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:4px}
-  .store{
-    display:flex;align-items:center;gap:12px;width:100%;max-width:300px;
-    background:#000;color:#fff;text-decoration:none;border-radius:14px;padding:12px 18px;
-    border:1px solid #000;transition:transform .12s ease, box-shadow .12s ease;
-    box-shadow:0 6px 16px rgba(0,0,0,.16);
+  .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
   }
-  .store:active{transform:scale(.98)}
-  .store .logo{flex:0 0 auto;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
-  .store .txt{text-align:left;line-height:1.15}
-  .store .txt small{display:block;font-size:10.5px;opacity:.82;text-transform:uppercase;letter-spacing:.4px}
-  .store .txt b{font-size:17px;font-weight:600}
-  .store.recommended{outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 8px 22px rgba(107,101,173,.3)}
-  .detected{font-size:12.5px;color:var(--accent2);font-weight:600;margin-top:2px;min-height:16px}
+  .nav-brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: block;
+    box-shadow: 0 2px 6px rgba(68, 60, 136, 0.24);
+  }
+  .nav-brand span {
+    font-family: var(--brand);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--text); }
 
-  .privacy{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.55;max-width:420px;margin-left:auto;margin-right:auto}
-  .privacy .lock{color:var(--accent)}
-  .foot{margin-top:18px;font-size:12px;color:#8a857b}
-  a.link{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(79,71,143,.35)}
-  a.link:hover{color:var(--v2)}
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 40px 20px 64px;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .container { padding: 56px 24px 76px; }
+    .hero { grid-template-columns: 1.08fr 0.92fr; gap: 48px; }
+  }
+  .hero-copy { text-align: center; }
+  @media (min-width: 860px) { .hero-copy { text-align: left; } }
+
+  .hero-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .hero-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 17px;
+    display: block;
+    box-shadow: 0 12px 28px rgba(68, 60, 136, 0.28), 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+  .hero-brand-txt { text-align: left; }
+  .hero-word {
+    font-family: var(--brand);
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: var(--text);
+  }
+  .hero-subbrand {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent2);
+    margin-top: 3px;
+  }
+
+  h1 {
+    font-size: clamp(34px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--text);
+  }
+  .lead {
+    margin: 16px auto 0;
+    max-width: 500px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text2);
+  }
+  @media (min-width: 860px) { .lead { margin: 18px 0 0; } }
+
+  /* Store CTAs */
+  .cta-wrap {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  @media (min-width: 860px) { .cta-wrap { align-items: flex-start; } }
+
+  .btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+  }
+  @media (min-width: 860px) { .btns { justify-content: flex-start; } }
+
+  .store {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 208px;
+    flex: 1 1 200px;
+    max-width: 244px;
+    background: #141418;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 14px;
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: var(--shadow-btn);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    position: relative;
+  }
+  .store:hover { transform: translateY(-2px); background: #000000; }
+  .store:active { transform: translateY(0) scale(0.985); }
+  .store:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .store.recommended {
+    background: linear-gradient(135deg, #4b3fa0 0%, #312872 100%);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 12px 28px rgba(75, 63, 160, 0.34);
+  }
+  .store.recommended:hover {
+    background: linear-gradient(135deg, #5649b3 0%, #382e82 100%);
+  }
+  .store .logo {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .store .txt { text-align: left; line-height: 1.15; }
+  .store .txt small {
+    display: block;
+    font-size: 10.5px;
+    opacity: 0.84;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .store .txt b { font-size: 17px; font-weight: 700; }
+
+  .detected {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent2);
+    min-height: 18px;
+  }
+
+  .trust-strip {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .trust-strip svg { flex: 0 0 auto; color: var(--accent); }
+
+  /* Interactive Mini Vault Preview */
+  .demo-shell {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    text-align: left;
+  }
+  .demo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .demo-title {
+    font-family: var(--brand);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+  .demo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent2);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .demo-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg);
+    border: 1.5px solid var(--accent);
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .demo-search svg { color: var(--accent); flex: 0 0 auto; }
+  .demo-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 12px 0 14px;
+  }
+  .demo-tab {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--card2);
+    color: var(--text2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+  .demo-tab:hover { border-color: var(--accent); color: var(--text); }
+  .demo-tab[aria-selected="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--accent2);
+  }
+  .demo-results {
+    display: grid;
+    gap: 10px;
+  }
+  .demo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 13px;
+  }
+  .demo-results.animate .demo-item {
+    animation: fadeIn 0.18s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .demo-ico {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+  .demo-item h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .demo-item p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+  .demo-item mark {
+    background: var(--accent-soft);
+    color: var(--accent2);
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .match-tag {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .tag-ocr { background: var(--violet-bg); color: var(--violet-fg); }
+  .tag-sem { background: var(--green-bg); color: var(--green-fg); }
+  .tag-due { background: var(--amber-bg); color: var(--amber-fg); }
+
+  /* Sections */
+  .section { margin-top: 64px; }
+  .section-head {
+    max-width: 620px;
+    margin: 0 auto 28px;
+    text-align: center;
+  }
+  .section-head h2 {
+    font-size: clamp(24px, 3.6vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    color: var(--text);
+  }
+  .section-head p {
+    margin-top: 10px;
+    font-size: 15.5px;
+    color: var(--muted);
+  }
+
+  /* Features Grid */
+  .feats {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 680px) {
+    .feats { grid-template-columns: repeat(2, 1fr); }
+    .feats li.span-2 { grid-column: span 2; }
+  }
+  .feats li {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .feats li:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .chip {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .c-blue { background: var(--blue-bg); color: var(--blue-fg); }
+  .c-violet { background: var(--violet-bg); color: var(--violet-fg); }
+  .c-amber { background: var(--amber-bg); color: var(--amber-fg); }
+  .c-green { background: var(--green-bg); color: var(--green-fg); }
+  .c-teal { background: var(--teal-bg); color: var(--teal-fg); }
+  .feats .body { min-width: 0; }
+  .feats .body h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .feats .body p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* Everyday Use Cases */
+  .uses {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .use-pill {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--text2);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Privacy Banner */
+  .privacy-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 32px 26px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .privacy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 22px auto 26px;
+    max-width: 680px;
+  }
+  @media (min-width: 640px) { .privacy-grid { grid-template-columns: repeat(4, 1fr); } }
+  .p-stat {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 10px;
+  }
+  .p-stat strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent2);
+  }
+  .p-stat span {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .privacy-box .btns { justify-content: center; }
+
+  /* Footer */
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+  footer a {
+    color: var(--accent2);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <img class="icon" src="walnut-icon.png" alt="Walnut app icon" width="96" height="96" />
-    <div class="word">walnut</div>
-    <div class="tag">Save · Search · Secure</div>
-
-    <p class="pitch">Your second memory. A private, <b>100% on-device</b> home for your documents, photos, notes and secure cards — save it once, and Walnut remembers.</p>
-
-    <ul class="feats">
-      <li><span class="chip c-pink">🔒</span><span class="body"><b>100% private &amp; offline</b><span>No servers, no accounts. Your papers never leave your device.</span></span></li>
-      <li><span class="chip c-teal">🔍</span><span class="body"><b>Search inside everything</b><span>Walnut reads the text in your photos &amp; PDFs — find anything in seconds.</span></span></li>
-      <li><span class="chip c-blue">⏰</span><span class="body"><b>Never miss a renewal</b><span>Add a due date and Walnut reminds you in time.</span></span></li>
-      <li><span class="chip c-green">☁️</span><span class="body"><b>Small enough to back up</b><span>Only your important docs — safely to your own iCloud, never our servers.</span></span></li>
-    </ul>
-
-    <div class="btns">
-      <a class="store" id="ios" href="https://apps.apple.com/app/walnut-your-second-memory/id6791230870">
-        <span class="logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M16.365 1.43c0 1.14-.417 2.2-1.106 2.98-.79.9-2.06 1.6-3.13 1.51-.13-1.09.42-2.24 1.06-2.96.72-.8 1.98-1.42 3.05-1.53.02.06.03.14.03.4.09-.03.09-.03.2 0zM20.5 17.02c-.55 1.27-.81 1.83-1.52 2.95-.99 1.56-2.39 3.5-4.12 3.52-1.54.02-1.93-1-4.02-.99-2.09.01-2.52.99-4.06.98-1.73-.02-3.06-1.77-4.05-3.33C.02 16.86-.24 12.6 1.34 10.28c1.12-1.66 2.9-2.63 4.57-2.63 1.7 0 2.77 1 4.18 1 1.36 0 2.19-1 4.16-1 1.49 0 3.07.81 4.2 2.21-3.69 2.02-3.09 7.29 2.05 7.16z"/></svg>
-        </span>
-        <span class="txt"><small>Download on the</small><b>App Store</b></span>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-in">
+      <a class="nav-brand" href="#top">
+        <img src="walnut-icon.png" alt="" width="30" height="30" />
+        <span>walnut</span>
       </a>
-      <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.walnut.ysm">
-        <span class="logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24"><path fill="#00E5FF" d="M3.6 1.9 13 11.3l-9.4 9.4c-.4-.2-.6-.6-.6-1.1V3c0-.5.2-.9.6-1.1z"/><path fill="#00E676" d="M3.6 1.9c.2-.1.5-.1.7 0l11 6.3-2.3 2.3L3.6 1.9z"/><path fill="#FF3D00" d="M18.6 8.9c.8.4.8 1.6 0 2l-3.3 1.9-2.6-2.6 2.6-2.6 3.3 1.3z"/><path fill="#FFC107" d="M13 12.7 4.3 22.4c-.2.1-.5.1-.7 0l9-6.3 .4-.4z"/></svg>
-        </span>
-        <span class="txt"><small>Get it on</small><b>Google Play</b></span>
-      </a>
-      <div class="detected" id="detected"></div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="https://walnut-ysm.github.io/walnut-ysm-support/">Support</a>
+      </div>
     </div>
+  </nav>
 
-    <p class="privacy"><span class="lock">🔒</span> Everything stays on your phone. There are no servers and no accounts — no company, not even us, can ever see your data.</p>
-    <p class="foot">© Walnut · <a class="link" href="https://walnut-ysm.github.io/walnut-ysm-support/">Support</a> · <a class="link" href="https://walnut-ysm.github.io/walnut-ysm-support/privacy.html">Privacy Policy</a></p>
+  <main id="top" class="container">
+    <section class="hero" aria-label="Download Walnut">
+      <div class="hero-copy">
+        <div class="hero-brand">
+          <img class="hero-icon" src="walnut-icon.png" alt="Walnut app icon" width="68" height="68" />
+          <div class="hero-brand-txt">
+            <div class="hero-word">walnut</div>
+            <div class="hero-subbrand">Your Second Memory</div>
+          </div>
+        </div>
+
+        <h1>Save it once.<br />Find it in seconds.</h1>
+        <p class="lead">Stop digging through WhatsApp chats, Photos, and emails for that one ID, policy, or bill. Walnut is your private, <strong>100% on-device</strong> vault — searchable even in airplane mode.</p>
+
+        <div class="cta-wrap">
+          <div class="btns" id="hero-btns">
+            <a class="store" id="ios" href="https://apps.apple.com/app/walnut-your-second-memory/id6791230870">
+              <span class="logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M16.365 1.43c0 1.14-.417 2.2-1.106 2.98-.79.9-2.06 1.6-3.13 1.51-.13-1.09.42-2.24 1.06-2.96.72-.8 1.98-1.42 3.05-1.53.02.06.03.14.03.4.09-.03.09-.03.2 0zM20.5 17.02c-.55 1.27-.81 1.83-1.52 2.95-.99 1.56-2.39 3.5-4.12 3.52-1.54.02-1.93-1-4.02-.99-2.09.01-2.52.99-4.06.98-1.73-.02-3.06-1.77-4.05-3.33C.02 16.86-.24 12.6 1.34 10.28c1.12-1.66 2.9-2.63 4.57-2.63 1.7 0 2.77 1 4.18 1 1.36 0 2.19-1 4.16-1 1.49 0 3.07.81 4.2 2.21-3.69 2.02-3.09 7.29 2.05 7.16z"/></svg>
+              </span>
+              <span class="txt"><small>Download on the</small><b>App Store</b></span>
+            </a>
+            <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.walnut.ysm">
+              <span class="logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="#00E5FF" d="M3.6 1.9 13 11.3l-9.4 9.4c-.4-.2-.6-.6-.6-1.1V3c0-.5.2-.9.6-1.1z"/><path fill="#00E676" d="M3.6 1.9c.2-.1.5-.1.7 0l11 6.3-2.3 2.3L3.6 1.9z"/><path fill="#FF3D00" d="M18.6 8.9c.8.4.8 1.6 0 2l-3.3 1.9-2.6-2.6 2.6-2.6 3.3 1.3z"/><path fill="#FFC107" d="M13 12.7 4.3 22.4c-.2.1-.5.1-.7 0l9-6.3 .4-.4z"/></svg>
+              </span>
+              <span class="txt"><small>Get it on</small><b>Google Play</b></span>
+            </a>
+          </div>
+          <div class="detected" id="detected" aria-live="polite"></div>
+          <div class="trust-strip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <span>No account · No cloud servers · No tracking · No ads</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="demo-shell" aria-label="Interactive on-device search preview">
+        <div class="demo-top">
+          <span class="demo-title">walnut</span>
+          <span class="demo-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            On-Device Search
+          </span>
+        </div>
+        <div class="demo-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <span id="demo-query">notice period</span>
+        </div>
+        <div class="demo-tabs" role="tablist" aria-label="Try sample searches">
+          <button type="button" class="demo-tab" role="tab" id="tab-lease" aria-selected="true" data-key="lease">"notice period"</button>
+          <button type="button" class="demo-tab" role="tab" id="tab-insurance" aria-selected="false" data-key="insurance">"insurance"</button>
+          <button type="button" class="demo-tab" role="tab" id="tab-passport" aria-selected="false" data-key="passport">"passport"</button>
+        </div>
+        <div class="demo-results" id="demo-results" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <section id="features" class="section" aria-labelledby="feats-heading">
+      <div class="section-head">
+        <h2 id="feats-heading">Everything important, in one calm place</h2>
+        <p>Built to replace scattered screenshots, buried PDFs, and forgotten renewal dates.</p>
+      </div>
+
+      <ul class="feats">
+        <li>
+          <span class="chip c-blue" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          </span>
+          <div class="body">
+            <h3>Everything in one place</h3>
+            <p>Save photos, PDFs, videos, voice memos, rich notes, checklists, web links, and Face ID secure cards — or share straight from Safari, Mail, Files, and WhatsApp.</p>
+          </div>
+        </li>
+
+        <li>
+          <span class="chip c-violet" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/><path d="M8 11h6"/><path d="M11 8v6"/></svg>
+          </span>
+          <div class="body">
+            <h3>Search inside every file</h3>
+            <p>On-device OCR reads printed and handwritten text in photos and scanned PDFs, transcribes voice notes locally, and uses semantic search to find what you mean.</p>
+          </div>
+        </li>
+
+        <li>
+          <span class="chip c-amber" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </span>
+          <div class="body">
+            <h3>Smart renewal alerts</h3>
+            <p>Intelligently detects expiry and renewal dates on insurance, passports, and warranties — without nagging on everyday receipts. Set flexible local alerts up to 12 months ahead.</p>
+          </div>
+        </li>
+
+        <li>
+          <span class="chip c-green" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <div class="body">
+            <h3>100% private &amp; offline</h3>
+            <p>No account, no backend servers, and no third-party AI APIs. Optional Face ID / biometric App Lock guards your vault, and everything keeps working in airplane mode.</p>
+          </div>
+        </li>
+
+        <li class="span-2">
+          <span class="chip c-teal" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m10 15 2 2 4-4"/></svg>
+          </span>
+          <div class="body">
+            <h3>Light enough to actually back up</h3>
+            <p>Unlike 40 GB of chat clutter and reels that never fit in free cloud tiers, Walnut stores only your important documents — keeping your vault light enough to back up cleanly to <strong>your own</strong> iCloud Drive, Google Drive, or local Files.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="uses-heading">
+      <div class="section-head">
+        <h2 id="uses-heading">Built for everyday life</h2>
+        <p>Keep the documents you actually reach for ready in seconds, organized in custom Channels and Shortlist.</p>
+      </div>
+      <div class="uses">
+        <span class="use-pill">Passports &amp; Visas</span>
+        <span class="use-pill">Health &amp; Car Insurance</span>
+        <span class="use-pill">Rent Agreements</span>
+        <span class="use-pill">Medical Reports</span>
+        <span class="use-pill">Warranties &amp; Bills</span>
+        <span class="use-pill">Tax &amp; Bank Statements</span>
+        <span class="use-pill">Vehicle Papers</span>
+        <span class="use-pill">Boarding Passes</span>
+        <span class="use-pill">Secure ID &amp; Wi-Fi Cards</span>
+        <span class="use-pill">Doctor Voice Notes</span>
+      </div>
+    </section>
+
+    <section id="privacy" class="section" aria-labelledby="priv-heading">
+      <div class="privacy-box">
+        <h2 id="priv-heading">Give your memory a break — without giving up your privacy</h2>
+        <p class="lead" style="margin:10px auto 0;max-width:560px;font-size:15.5px">Your documents belong on your device. No company — not even us — can ever read, index, or see your vault.</p>
+
+        <div class="privacy-grid">
+          <div class="p-stat"><strong>0</strong><span>Servers holding your data</span></div>
+          <div class="p-stat"><strong>0</strong><span>Accounts or logins</span></div>
+          <div class="p-stat"><strong>0</strong><span>Trackers or ads</span></div>
+          <div class="p-stat"><strong>14</strong><span>Interface languages</span></div>
+        </div>
+
+        <div class="btns" id="footer-btns">
+          <a class="store" id="ios-bottom" href="https://apps.apple.com/app/walnut-your-second-memory/id6791230870">
+            <span class="logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M16.365 1.43c0 1.14-.417 2.2-1.106 2.98-.79.9-2.06 1.6-3.13 1.51-.13-1.09.42-2.24 1.06-2.96.72-.8 1.98-1.42 3.05-1.53.02.06.03.14.03.4.09-.03.09-.03.2 0zM20.5 17.02c-.55 1.27-.81 1.83-1.52 2.95-.99 1.56-2.39 3.5-4.12 3.52-1.54.02-1.93-1-4.02-.99-2.09.01-2.52.99-4.06.98-1.73-.02-3.06-1.77-4.05-3.33C.02 16.86-.24 12.6 1.34 10.28c1.12-1.66 2.9-2.63 4.57-2.63 1.7 0 2.77 1 4.18 1 1.36 0 2.19-1 4.16-1 1.49 0 3.07.81 4.2 2.21-3.69 2.02-3.09 7.29 2.05 7.16z"/></svg>
+            </span>
+            <span class="txt"><small>Download on the</small><b>App Store</b></span>
+          </a>
+          <a class="store" id="android-bottom" href="https://play.google.com/store/apps/details?id=com.walnut.ysm">
+            <span class="logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path fill="#00E5FF" d="M3.6 1.9 13 11.3l-9.4 9.4c-.4-.2-.6-.6-.6-1.1V3c0-.5.2-.9.6-1.1z"/><path fill="#00E676" d="M3.6 1.9c.2-.1.5-.1.7 0l11 6.3-2.3 2.3L3.6 1.9z"/><path fill="#FF3D00" d="M18.6 8.9c.8.4.8 1.6 0 2l-3.3 1.9-2.6-2.6 2.6-2.6 3.3 1.3z"/><path fill="#FFC107" d="M13 12.7 4.3 22.4c-.2.1-.5.1-.7 0l9-6.3 .4-.4z"/></svg>
+            </span>
+            <span class="txt"><small>Get it on</small><b>Google Play</b></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-links">
+        <a href="https://walnut-ysm.github.io/walnut-ysm-support/">Support &amp; FAQ</a>
+        <a href="https://walnut-ysm.github.io/walnut-ysm-support/privacy.html">Privacy Policy</a>
+        <a href="mailto:walnut.ysm@gmail.com?subject=Walnut%20Feedback">Contact</a>
+      </div>
+      <div>© 2026 Walnut — Your Second Memory · Available on iOS &amp; Android</div>
+    </footer>
   </main>
 
 <script>
   (function () {
+    // 1. Platform detection — highlights and prioritizes the visitor's store button in both CTA rows
     var ua = navigator.userAgent || navigator.vendor || "";
     var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     var isAndroid = /android/i.test(ua);
-    var ios = document.getElementById("ios"), android = document.getElementById("android"), note = document.getElementById("detected");
-    if (isIOS) { ios.classList.add("recommended"); ios.parentNode.insertBefore(ios, android); note.textContent = "Detected iPhone / iPad"; }
-    else if (isAndroid) { android.classList.add("recommended"); android.parentNode.insertBefore(android, ios); note.textContent = "Detected Android"; }
-    else { note.textContent = "Choose your platform"; }
+    var pairs = [
+      [document.getElementById("ios"), document.getElementById("android")],
+      [document.getElementById("ios-bottom"), document.getElementById("android-bottom")]
+    ];
+    var note = document.getElementById("detected");
+    pairs.forEach(function (pair) {
+      var ios = pair[0], android = pair[1];
+      if (!ios || !android) return;
+      if (isIOS) {
+        ios.classList.add("recommended");
+        ios.parentNode.insertBefore(ios, android);
+      } else if (isAndroid) {
+        android.classList.add("recommended");
+        android.parentNode.insertBefore(android, ios);
+      }
+    });
+    if (note) {
+      note.textContent = isIOS
+        ? "Recommended for your iPhone / iPad"
+        : isAndroid
+        ? "Recommended for your Android device"
+        : "Available on iPhone and Android";
+    }
+
+    // 2. Interactive on-device search preview
+    var ICONS = {
+      doc: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>',
+      receipt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>',
+      bell: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+      shield: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>'
+    };
+
+    var DEMOS = {
+      lease: {
+        query: "notice period",
+        items: [
+          {
+            ico: "doc", cls: "c-blue", title: "Apartment Lease 2026.pdf",
+            snip: "...clause 9: tenant must give 60 days <mark>notice period</mark> prior to vacating...",
+            badge: "Matched inside scanned PDF (OCR)", bcls: "tag-ocr"
+          },
+          {
+            ico: "bell", cls: "c-amber", title: "Lease Renewal · 1 Nov",
+            snip: "Auto-detected renewal deadline · reminder set 30 days ahead",
+            badge: "Smart renewal alert", bcls: "tag-due"
+          }
+        ]
+      },
+      insurance: {
+        query: "insurance",
+        items: [
+          {
+            ico: "shield", cls: "c-blue", title: "Health Insurance Policy.pdf",
+            snip: "...family floater #4821 · <mark>insurance</mark> renewal due 14 Sep...",
+            badge: "Matched in OCR text", bcls: "tag-ocr"
+          },
+          {
+            ico: "receipt", cls: "c-green", title: "Pharmacy Receipt — Apr",
+            snip: "...medical claim reimbursement · doctor prescription rx...",
+            badge: "On-device semantic match", bcls: "tag-sem"
+          }
+        ]
+      },
+      passport: {
+        query: "passport",
+        items: [
+          {
+            ico: "doc", cls: "c-violet", title: "Passport & Visa Scan",
+            snip: "...document no. Z4819201 · <mark>passport</mark> valid until 21 Aug...",
+            badge: "Matched in photo OCR", bcls: "tag-ocr"
+          },
+          {
+            ico: "bell", cls: "c-amber", title: "Passport Renewal · 6 months before",
+            snip: "Suggested automatically from your scanned document",
+            badge: "Smart renewal alert", bcls: "tag-due"
+          }
+        ]
+      }
+    };
+
+    var qEl = document.getElementById("demo-query");
+    var rEl = document.getElementById("demo-results");
+    var tabs = document.querySelectorAll(".demo-tab");
+
+    function renderDemo(key, shouldAnimate) {
+      var data = DEMOS[key] || DEMOS.lease;
+      qEl.textContent = data.query;
+      rEl.classList.toggle("animate", Boolean(shouldAnimate));
+      rEl.innerHTML = data.items.map(function (it) {
+        return '<div class="demo-item">' +
+          '<div class="demo-ico ' + it.cls + '" aria-hidden="true">' + ICONS[it.ico] + '</div>' +
+          '<div><h3>' + it.title + '</h3><p>' + it.snip + '</p><span class="match-tag ' + it.bcls + '">' + it.badge + '</span></div>' +
+        '</div>';
+      }).join("");
+      tabs.forEach(function (btn) {
+        btn.setAttribute("aria-selected", btn.getAttribute("data-key") === key ? "true" : "false");
+      });
+    }
+
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () { renderDemo(btn.getAttribute("data-key"), true); });
+    });
+    renderDemo("lease", false);
   })();
 </script>
 </body>
